@@ -27,7 +27,7 @@ let productmodel=mongoose.model('products',productschema)
 
 app.get('/products',async (req,res)=>{
    let allproducts= await productmodel.find()
-   res,json(allproducts)
+   res.json(allproducts)
 })
 
 app.post('/products',async (req,res)=>{
@@ -41,6 +41,12 @@ let p=await productmodel.findById('6a4763e9c3336e501e44bb6d')
 res.json(p)
 })
  
+app.delete('/product/:id', async (req, res) => {
+   let productid = req.params.id
+   await productmodel.findByIdAndDelete(productid)
+   res.json({ msg: "product deleted" })
+})
+
 app.listen(port,async ()=>{
     console.log(`server is running on ${port}`)
     connection();
